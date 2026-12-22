@@ -1,0 +1,1 @@
+{"id": "/apps/tv/", "name": "VEYRA TV", "short_name": "VEYRA TV", "start_url": "/apps/tv/", "scope": "/apps/tv/", "display": "standalone", "background_color": "#061027", "theme_color": "#061027", "icons": [{"src": "/apps/tv/192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/apps/tv/512.png", "sizes": "512x512", "type": "image/png"}]}

@@ -1,0 +1,32 @@
+#appMain>#live-tv.screen{padding:0 0 70px!important;background:#0b1412!important;color:#fff}
+#live-tv button{cursor:pointer;border:0;color:#fff;font:inherit;transition:transform .2s,filter .2s,opacity .2s}#live-tv button:active:enabled{transform:scale(.96)}#live-tv button:disabled{cursor:default;opacity:.6}
+#lvHero{position:relative;height:clamp(380px,68vh,620px)}
+.lv-slide{--c:#1f6b4a;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;padding:80px clamp(48px,4vw,70px) 42px;background:linear-gradient(0deg,#0b1412 2%,transparent 55%),linear-gradient(90deg,#000c,transparent 75%),var(--art,repeating-linear-gradient(100deg,transparent 0 70px,#ffffff08 70px 140px)),radial-gradient(ellipse at 75% 20%,var(--c),#0b1412 75%);background-size:cover;background-position:center;animation:lv-in .6s}
+[data-sport=basketball]{--c:#8a4514!important}[data-sport=boxing],[data-sport=mma]{--c:#7a1b2b!important}[data-sport="american football"]{--c:#3f5222!important}[data-sport=motorsport]{--c:#6b5a10!important}[data-sport=hockey]{--c:#175373!important}
+.lv-match{display:flex;align-items:center;gap:24px}.lv-sport{font-size:58px;padding-right:24px;border-right:1px solid #fff3}
+.lv-team{display:flex;align-items:center;gap:16px}.lv-team img{width:clamp(32px,4vw,56px);height:clamp(32px,4vw,56px);object-fit:contain}.lv-team h1{margin:2px 0!important;text-transform:uppercase;font-size:clamp(24px,3.8vw,52px)!important}
+.lv-meta{display:flex;gap:12px;align-items:center;margin-top:20px}.lv-slide p{margin:6px 0 18px;color:#ccd5d2}.lv-actions{display:flex;gap:14px}
+#live-tv .lv-watch,#live-tv .lv-more{padding:11px 24px;border-radius:5px;background:#ffffff2b;font-weight:700}#live-tv .lv-watch{background:#106cf5}
+.lv-live{background:#e42332;border-radius:4px;padding:3px 9px;font-size:11px;font-weight:800}
+#live-tv .lv-arrow{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:#fff;color:#000;font-size:24px;z-index:3;opacity:.9}.prev{left:8px}.next{right:8px}
+.lv-dots{position:absolute;bottom:14px;right:clamp(20px,4vw,70px);display:flex;gap:7px}#live-tv .lv-dots button{width:30px;height:4px;padding:0;background:#fff4}#live-tv .lv-dots .on{width:70px;background:#f5d78e}
+#lvTiles{display:flex;gap:12px;overflow-x:auto;padding:20px clamp(14px,3vw,46px);scrollbar-width:none}
+#live-tv #lvTiles button{flex:none;width:150px;height:108px;border-radius:7px;background:#212523;border:1px solid #ffffff1c;display:grid;place-content:center;justify-items:center;grid-template-columns:auto auto;gap:8px 6px;text-transform:uppercase;font-size:12px}
+#lvTiles span{grid-column:1/-1;font-size:30px}#lvTiles small{opacity:.55}#live-tv #lvTiles button:hover,#live-tv #lvTiles .on{transform:translateY(-3px);background:#303733;border-color:#fff9}#lvTiles button:hover span{animation:lv-wig .5s}
+#lvMsg{padding:0 clamp(14px,3vw,46px);font-size:11px;opacity:.55}.lv-row{margin-top:20px}.lv-row h2,#lvRows>p{padding:0 clamp(14px,3vw,46px);font-size:18px!important}.lv-wrap{position:relative}
+.lv-rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,22vw,310px);justify-content:start;gap:16px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:8px clamp(14px,3vw,46px)}
+#live-tv .lv-card{--c:#1b2a26;position:relative;aspect-ratio:16/9.5;text-align:left;padding:12px 16px;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:5px;background:linear-gradient(0deg,#08100ef5 30%,#08100e66),var(--art,linear-gradient(135deg,var(--c),#111815)) center/cover;box-shadow:0 8px 20px #0006}
+#live-tv .lv-card:hover:enabled{transform:scale(1.04);filter:brightness(1.18);z-index:2}
+.lv-card>.lv-live,.lv-time{position:absolute;top:10px;left:12px}.lv-time{font-size:11px;font-weight:800;text-transform:uppercase}
+.lv-crests{display:flex;gap:14px;margin-bottom:auto;margin-top:22px}.lv-crests img{width:36px;height:36px;object-fit:contain}
+.lv-card b{font-size:15px;line-height:1.25;max-width:82%}.lv-card small{opacity:.75;font-size:11px;max-width:82%}
+.lv-badge{position:absolute;right:0;bottom:0;background:#d41d25;padding:13px 15px;border-radius:14px 0 0 0;font-size:20px}
+#livePlayer{margin:10px clamp(14px,3vw,46px);scroll-margin-top:80px}#livePlayer[hidden]{display:none}#liveFrame iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}.lv-sources{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#live-tv .lv-sources button{background:#ffffff22;padding:8px 14px;border-radius:5px}
+@keyframes lv-in{from{opacity:.3}}@keyframes lv-wig{30%{transform:rotate(-14deg) scale(1.15)}70%{transform:rotate(10deg)}}
+@media(max-width:700px){.lv-sport,.lv-wrap .lv-arrow,#lvHero .lv-arrow{display:none}.lv-slide{padding:80px 18px 40px}}
+
+/* Consistent locally bundled outline icons */
+#live-tv .lv-icon{display:block;width:32px;height:32px;color:inherit}
+#live-tv #lvTiles span{display:flex;justify-content:center;align-items:center}
+#live-tv .lv-sport .lv-icon{width:52px;height:52px}
+#live-tv .lv-badge .lv-icon{width:20px;height:20px}

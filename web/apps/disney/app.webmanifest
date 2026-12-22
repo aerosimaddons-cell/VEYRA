@@ -1,0 +1,1 @@
+{"id": "/apps/disney/", "name": "Disney+", "short_name": "Disney+", "start_url": "/apps/disney/", "scope": "/apps/disney/", "display": "standalone", "background_color": "#061027", "theme_color": "#061027", "icons": [{"src": "/apps/disney/192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/apps/disney/512.png", "sizes": "512x512", "type": "image/png"}]}

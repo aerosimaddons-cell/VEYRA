@@ -1,0 +1,46 @@
+{
+  "name": "veyra-desktop",
+  "version": "18.0.0",
+  "description": "VEYRA desktop",
+  "main": "main.cjs",
+  "author": "VEYRA",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis portable"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.veyra.desktop",
+    "productName": "VEYRA",
+    "files": [
+      "main.cjs",
+      "web/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "web/favicon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "aerosimaddons-cell",
+        "repo": "VEYRA"
+      }
+    ]
+  }
+}

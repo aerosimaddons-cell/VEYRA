@@ -1,0 +1,6 @@
+/* Always show the supplied Christmas wordmark, independently of snow settings. */
+.holiday-brand{position:fixed!important;display:flex!important;visibility:visible!important;opacity:1!important;top:5px!important;left:clamp(14px,2.5vw,42px)!important;width:clamp(145px,13vw,205px)!important;height:60px!important;z-index:10001!important;align-items:center;justify-content:center}
+.holiday-brand img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 2px 5px #0009)}
+@media(min-width:1051px){.veyra-topbar{left:50%!important;right:auto!important;transform:translateX(-50%)!important}}
+@media(min-width:701px) and (max-width:1050px){.holiday-brand{width:125px!important}.veyra-topbar{max-width:calc(100vw - 160px)!important}}
+@media(max-width:700px){.holiday-brand{top:3px!important;left:12px!important;width:135px!important;height:46px!important}.veyra-topbar{top:51px!important;left:8px!important;right:8px!important;max-width:calc(100vw - 16px)!important;transform:none!important;justify-content:center!important}.holiday-decor{top:96px!important;height:16px!important}.veyra-topbar .primary-nav{overflow-x:auto!important;min-width:0!important}.holiday-toggle{flex-shrink:0}}

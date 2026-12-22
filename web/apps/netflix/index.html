@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-app="netflix"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1026"><meta name="description" content="VEYRA — discover films and series worth watching."><title>Netflix</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="256x256" href="/apps/netflix/192.png"><link rel="apple-touch-icon" href="/apps/netflix/192.png"><link rel="preconnect" href="https://image.tmdb.org"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/veyra-x.css"><link rel="stylesheet" href="/holiday-logo-fix.css"><link rel="stylesheet" href="/live-tv.css"><link rel="stylesheet" href="/compact.css"><link rel="stylesheet" href="/v18.css"><link rel="manifest" href="/apps/netflix/app.webmanifest"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap" media="print" onload="this.media='all'"></head>
+<body><div class="v18-intro" id="v18intro"><img class="m" src="/assets/intro-mark.png" alt=""><img class="w" src="/assets/intro-word.webp" alt="VEYRA"><p>Netflix</p></div><script>try{if(sessionStorage.v18inetflix)v18intro.remove();else sessionStorage.v18inetflix=1}catch(e){}</script><a class="holiday-brand" href="#home" aria-label="VEYRA home"><img src="/assets/logo.webp" alt="VEYRA"></a><div class="holiday-decor" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none"><defs><pattern id="holidayString" width="120" height="30" patternUnits="userSpaceOnUse"><path d="M0 3 Q60 20 120 3" fill="none" stroke="#64746b" stroke-width="1.4"/><g class="holiday-bulbs"><ellipse cx="20" cy="10" rx="2.5" ry="4" fill="#ff5555"/><ellipse cx="60" cy="15" rx="2.5" ry="4" fill="#ffd45b"/><ellipse cx="100" cy="10" rx="2.5" ry="4" fill="#65e69b"/></g></pattern></defs><rect width="1200" height="30" fill="url(#holidayString)"/></svg></div><div class="holiday-snow" aria-hidden="true"></div><header class="veyra-topbar" aria-label="Main navigation">
+  <nav class="primary-nav">
+    <a href="#home" class="selected">Home</a>
+    <a href="#movies">Trending</a>
+    <a href="#popular">Movies</a>
+    <a href="#my-list">Watchlist</a><a href="#live-tv">Live TV</a>
+  </nav>
+  <div class="feature-wrap">
+    <button class="feature-trigger" id="featureTrigger" aria-label="More features" aria-expanded="false" aria-controls="featureMenu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+    </button>
+    <div class="feature-menu" id="featureMenu" hidden>
+      <a href="#services">Streaming services</a>
+      <a href="#top-rated">Top rated</a>
+      <a href="#upcoming">Coming soon</a>
+      <a href="#tv">TV series</a>
+      <a href="#genres">Browse genres</a>
+      <a href="#forYou">Picked for you</a>
+      <a href="#continue">Recently viewed</a>
+    </div>
+  </div>
+  <button class="search-open" id="searchOpen" aria-label="Search">
+    <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+  </button>
+</header>
+<main id="appMain"><section class="screen live-tv" id="live-tv"><div class="live-heading"><span class="live-kicker">● LIVE SPORTS</span><h1>Live TV</h1><p>Live matches and upcoming events · offside.st</p></div><div class="live-filters"><select id="liveSport" aria-label="Sport"><option value="">All sports</option><option value="football">Football</option><option value="basketball">Basketball</option><option value="american football">American football</option><option value="boxing">Boxing</option><option value="mma">MMA</option><option value="motorsport">Motorsport</option></select><select id="liveStatus" aria-label="Status"><option value="">All matches</option><option value="live">Live now</option><option value="upcoming">Upcoming</option></select><button id="liveRefresh">Refresh</button></div><p id="liveMessage" role="status"></p><div id="liveGrid" class="live-grid"></div><div id="livePlayer" hidden><button id="liveClose">Close player</button><h2 id="liveTitle"></h2><div id="liveSources"></div><div id="liveFrame"></div></div></section><section class="hero screen active" id="home"><div class="hero-backdrop" id="heroBackdrop"></div><div class="hero-vignette"></div><div class="hero-content"><p class="hero-kicker" id="heroKicker">YOUR NEXT OBSESSION</p><h1 id="heroTitle">Stories that stay with you</h1><p class="hero-overview" id="heroOverview">Discover films and series worth remembering.</p><div class="hero-buttons"><button class="btn btn-light" id="heroWatch">▶ Watch</button><button class="btn btn-glass" id="heroDetails">More details</button><button class="btn btn-glass" id="heroAdd">＋ My list</button></div></div></section>
+<div id="homeRows"></div><section class="content-section compact screen" id="category"><div class="section-top"><h2 id="categoryTitle"></h2></div><div id="categoryGrid"></div><button class="btn btn-glass" id="categoryMore">Load more</button></section><section class="content-section screen" id="movies"><div class="section-top"><div><h2>Trending now</h2></div><span class="section-note">Updated daily</span></div><div class="rail" id="trendingRail"><div class="loading-row"><span></span><span></span><span></span><span></span><span></span></div></div></section>
+<section class="content-section provider-section screen" id="services"><div class="section-top"><div><p class="eyebrow">STREAMING SERVICES</p><h2>Choose your platform</h2></div><span class="section-note">Services listed for Egypt</span></div><p class="service-intro">Open a platform to explore its own movie and series catalogue.</p><div class="service-grid" id="serviceGrid"><p class="empty-state">Loading streaming services…</p></div><p class="service-footnote">Catalogue availability is based on TMDB / JustWatch regional listings and may change.</p></section>
+<section class="provider-hub screen" id="providerHub"><div class="provider-hub-hero" id="providerHubHero"><div class="provider-hub-shade"></div><button class="provider-back btn btn-glass" id="providerBack">← All services</button><div class="provider-brand-mark" id="providerBrandMark"><img id="providerBrandLogo" alt=""><span id="providerBrandFallback">V</span></div><div class="provider-hub-copy"><p class="eyebrow" id="providerHubKicker">STREAMING ON</p><h1 id="providerHubTitle">Netflix</h1><p id="providerHubDescription">Explore movies and series available on this platform.</p><div class="provider-hub-controls"><button class="provider-type active" data-kind="movie">▣ Movies</button><button class="provider-type" data-kind="tv">▣ TV Shows</button></div></div></div><div class="provider-hub-content"><section class="provider-row-section"><div class="section-top"><div><p class="eyebrow">POPULAR RIGHT NOW</p><h2 id="providerPopularTitle">Trending on Netflix</h2></div></div><div class="rail" id="providerPopularRail"><p class="empty-state">Loading catalogue…</p></div></section><section class="provider-row-section"><div class="section-top"><div><p class="eyebrow">THE HIGHEST RATED</p><h2 id="providerTopTitle">Top rated</h2></div></div><div class="rail" id="providerTopRail"></div></section><section class="provider-row-section"><div class="section-top"><div><p class="eyebrow">FRESH PICKS</p><h2 id="providerNewTitle">Recently added</h2></div></div><div class="rail" id="providerNewRail"></div></section></div></section><section class="content-section compact screen" id="top-rated"><div class="section-top"><div><h2>Top rated films</h2></div></div><div class="rail" id="topRail"></div></section>
+<section class="content-section compact screen" id="upcoming"><div class="section-top"><div><h2>On the horizon</h2></div></div><div class="rail" id="upcomingRail"></div></section>
+<section class="content-section compact screen" id="continue"><div class="section-top"><div><h2>Recently viewed</h2></div><span class="section-note">Your activity · saved on this device</span></div><div class="rail" id="continueRail"></div></section>
+<section class="content-section compact screen" id="forYou"><div class="section-top"><div><h2>Picked for you</h2></div><span class="section-note" id="forYouNote">Based on your discoveries</span></div><div class="rail" id="forYouRail"><p class="empty-state">Explore a title to build your recommendations.</p></div></section>
+<section class="content-section compact screen" id="genres"><div class="section-top"><div><h2>Browse by genre</h2></div></div><div class="genre-tabs" id="genreTabs"><span class="empty-state">Loading genres…</span></div><div class="browse-tools"><select id="browseSort" aria-label="Sort titles"><option value="popularity.desc">Most popular</option><option value="vote_average.desc">Top rated</option><option value="primary_release_date.desc">Newest</option></select><select id="browseType" aria-label="Choose movies or series"><option value="movie">Movies</option><option value="tv">Series</option></select></div><div class="rail browse-rail" id="genreRail"></div><button class="btn btn-glass load-more" id="loadMore">Load more</button></section>
+<section class="content-section compact screen" id="tv"><div class="section-top"><div><h2>Popular series</h2></div></div><div class="rail" id="tvRail"></div></section>
+<section class="content-section compact screen" id="popular"><div class="section-top"><div><h2>Popular movies</h2></div></div><div class="rail" id="popularRail"></div></section>
+<section class="my-list content-section screen" id="my-list"><div class="section-top"><div><h2>Your watchlist</h2></div><span class="section-note">Saved on this device</span></div><div class="rail" id="watchlistRail"></div></section></main>
+
+<dialog id="searchDialog" class="search-dialog"><div class="search-head"><div><h2>Search VEYRA</h2></div><button class="icon-button" id="searchClose" aria-label="Close search">×</button></div><input id="searchInput" type="search" placeholder="Search movies and series..." autocomplete="off"><div id="searchResults" class="search-results"><p class="empty-state">Start typing to explore the catalogue.</p></div></dialog>
+<dialog id="detailDialog" class="detail-dialog"><button class="icon-button detail-close" id="detailClose" aria-label="Close details">×</button><div id="detailContent"></div></dialog>
+<dialog id="watchDialog" class="watch-dialog"><button class="icon-button watch-close" id="watchClose" aria-label="Close player">×</button><div id="watchContent"></div></dialog><div id="toast" class="toast" role="status"></div><script src="/app.js"></script><script src="/features.js"></script><script src="/catalogue.js"></script><script src="/personalize.js"></script><script src="/hubs.js"></script><script id="veyra-screen-router">
+(()=> {
+ const root=document.getElementById('appMain');
+ const screens=[...root.querySelectorAll(':scope > .screen')];
+ const primary=[...document.querySelectorAll('.primary-nav a')];
+ const menu=document.getElementById('featureMenu');
+ const trigger=document.getElementById('featureTrigger');
+ const menuLinks=[...menu.querySelectorAll('a')];
+ function show(id,push=true){
+  const page=screens.find(s=>s.id===id)||screens.find(s=>s.id==='home');
+  screens.forEach(s=>s.classList.toggle('active',s===page));
+  primary.forEach(a=>a.classList.toggle('selected',a.hash==='#'+page.id));
+  if(push && location.hash!=='#'+page.id) history.pushState({page:page.id},'', '#'+page.id);
+  menu.hidden=true; trigger.setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+ }
+ [...primary,...menuLinks].forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.getAttribute('href').slice(1));}));
+ trigger.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open));});
+ document.addEventListener('click',e=>{if(!e.target.closest('.feature-wrap')){menu.hidden=true;trigger.setAttribute('aria-expanded','false');}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;trigger.setAttribute('aria-expanded','false');}});
+ window.addEventListener('popstate',()=>show(location.hash.slice(1)||'home',false));
+ show(location.hash.slice(1)||'home',false);
+})();
+</script><script src="/holiday.js"></script><script src="/live-tv.js"></script><script src="/v18.js"></script></body></html>

@@ -1,0 +1,40 @@
+/* V16: compact interface and a different backdrop for each page */
+.veyra-topbar{padding-block:4px!important;min-height:0!important}
+.veyra-topbar .primary-nav a{font-size:12.5px!important;padding:7px 13px!important;min-height:0!important}
+.veyra-topbar>button,.veyra-topbar .feature-trigger{width:34px!important;height:34px!important;min-width:0!important;min-height:0!important}
+.veyra-topbar svg{width:16px;height:16px}
+.holiday-brand{width:clamp(96px,9vw,132px)!important;height:46px!important}
+h1{font-size:clamp(28px,3.8vw,50px)!important;line-height:1.08!important}
+#appMain .section-top h2,#appMain .hub-hero h2,#liveHero h2{font-size:clamp(18px,1.8vw,25px)!important}
+#appMain .section-top{margin-bottom:12px!important}
+#appMain>.content-section,#homeRows{padding-top:18px!important;padding-bottom:12px!important}
+#appMain>.screen.content-section{padding-top:76px!important}
+.btn,.genre-chip,.hub-bar button,.hub-bar input,.hub-body select{font-size:12px!important;padding:7px 13px!important;min-height:32px!important;border-radius:9px!important}
+#appMain .icon-button{width:30px!important;height:30px!important;min-width:0!important;min-height:0!important}
+#appMain .rail{grid-auto-columns:clamp(116px,10.5vw,146px)!important;gap:12px!important}
+#appMain .rail>.empty-state,#appMain .rail>.hub-skel{grid-column:1/-1}
+#categoryGrid,.hub-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:14px!important}
+.card-title{font-size:12.5px!important;margin-top:7px!important}.card-sub{font-size:10.5px!important}
+.card-add,.vx-actions button{width:28px!important;height:28px!important;min-width:0!important;min-height:0!important;font-size:12px!important}
+.rating{font-size:10px!important;padding:3px 6px!important}.poster-wrap{border-radius:10px}
+.service-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important;gap:10px!important}.service-card{min-height:0!important;padding:13px!important}
+.hub-logo img{width:76px!important;border-radius:18px!important}.hub-hero{min-height:clamp(270px,40vh,400px)!important;border-radius:16px!important}
+.live-grid{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))!important;gap:12px!important}
+.live-card{padding:13px!important;border-radius:14px!important}.live-card h3{font-size:14px}.live-crest{width:50px!important;height:50px!important}.live-logos{margin:12px 0 4px!important}
+#liveHero .live-card{padding:18px!important}#liveHero .live-crest{width:76px!important;height:76px!important}
+.live-heading h1{margin:2px 0!important}.live-filters{margin:10px 0 4px!important}
+/* Page art applies to the default "Cinema" background; other choices stay as picked */
+html[data-bg=cinema] body{background:radial-gradient(ellipse 70% 45% at 15% 0,#3b1d6e99,transparent),radial-gradient(ellipse 60% 40% at 90% 30%,#0b6b7a66,transparent),radial-gradient(ellipse 90% 40% at 50% 110%,#7a1f5c55,transparent),#07060f fixed!important}
+html[data-bg=cinema] #appMain>.screen:not(.hero,#live-tv,#providerHub){background-color:#07060f!important}
+html[data-bg=cinema] #movies{background-image:linear-gradient(115deg,transparent 30%,#ffb55c24 44%,#ffd9a012 52%,transparent 66%),radial-gradient(circle at 0 0,#b4571f88,transparent 55%),radial-gradient(circle at 100% 100%,#0d5c6b88,transparent 60%)!important}
+html[data-bg=cinema] #popular{background-image:linear-gradient(transparent 20%,#07060f 92%),repeating-linear-gradient(90deg,#2a0610 0,#76122b 34px,#3a0815 58px,#2a0610 90px)!important}
+html[data-bg=cinema] #my-list{background-image:radial-gradient(#5ff0d02e 1px,transparent 1.5px),radial-gradient(ellipse at 80% 0,#0f766eaa,transparent 65%)!important;background-size:22px 22px,100% 100%!important}
+html[data-bg=cinema] #tv{background-image:repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 4px),radial-gradient(ellipse at 20% 0,#5b2bd1aa,transparent 60%),radial-gradient(ellipse at 90% 40%,#0369a188,transparent 55%)!important}
+html[data-bg=cinema] #top-rated{background-image:radial-gradient(circle at 50% 0,#07060f00,#07060f 72%),repeating-conic-gradient(from 0deg at 50% -10%,#f5c2422b 0 5deg,transparent 5deg 14deg)!important}
+html[data-bg=cinema] #upcoming{background-image:radial-gradient(ellipse 80% 35% at 50% 100%,#ff8a5ccc,transparent),linear-gradient(#070a1f 30%,#3b1c5e 75%,#8a2f5f)!important}
+html[data-bg=cinema] :is(#genres,#category,#forYou,#continue){background-image:repeating-radial-gradient(circle at 100% 0,transparent 0 46px,#8b9cff1c 47px 48px),radial-gradient(ellipse at 0 100%,#1e3a8a88,transparent 60%)!important}
+html[data-bg=cinema] #services{background-image:linear-gradient(160deg,transparent 20%,#22d3ee2e 35%,transparent 48%),linear-gradient(200deg,transparent 30%,#c026d32e 46%,transparent 62%),linear-gradient(#0a1030,#07060f)!important}
+@media(max-width:700px){.veyra-topbar .primary-nav a{padding:6px 7px!important;font-size:11.5px!important}#appMain .rail{grid-auto-columns:112px!important}#categoryGrid,.hub-grid{grid-template-columns:repeat(3,1fr)!important;gap:9px!important}}
+/* Player: no description panel. TV shows keep their season and episode pickers */
+.watch-info>:not(.watch-episode-controls,#playSelectedEpisode){display:none!important}
+.watch-layout.watch-layout-player{grid-template-columns:minmax(0,1fr)!important;max-width:min(1100px,100%);margin-inline:auto}

@@ -1,0 +1,1 @@
+{"id": "/apps/appletv/", "name": "Apple TV", "short_name": "Apple TV", "start_url": "/apps/appletv/", "scope": "/apps/appletv/", "display": "standalone", "background_color": "#061027", "theme_color": "#061027", "icons": [{"src": "/apps/appletv/192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/apps/appletv/512.png", "sizes": "512x512", "type": "image/png"}]}

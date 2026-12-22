@@ -1,0 +1,6 @@
+# VEYRA Windows releases
+Upload the project contents to the root of https://github.com/aerosimaddons-cell/VEYRA including the hidden .github folder. Do not upload node_modules or dist. If the web uploader omits hidden files, create .github/workflows/windows-release.yml using GitHub's Add file > Create new file and paste its contents.
+
+In repository Settings > Actions > General > Workflow permissions, allow read and write permissions if your organization/repository policy requires it. The workflow requests contents: write. No personal token is needed.
+
+For a release, edit package.json version (e.g. 18.0.1), commit all changes, then create and push tag v18.0.1 pointing to that commit. On GitHub, Releases > Draft a new release > Choose a tag > create v18.0.1 on the desired branch, then publish. If a release already exists for the tag, check the Actions run and release assets. The workflow builds on Windows and uploads the installer and update metadata to a GitHub release (electron-builder may create a draft; publish it if so). Verify the release is published and includes latest.yml, the installer and blockmap. Check Actions for errors. Do not reuse tags. Test updating from an older installed NSIS build; portable builds do not auto-update. No Windows build or live release has been tested in this environment.
