@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag, e.g. v18.0.1'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -11,8 +17,13 @@ permissions:
 jobs:
   release:
     runs-on: windows-latest
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       - uses: actions/setup-node@v4
         with:
@@ -22,12 +33,29 @@ jobs:
         shell: pwsh
         run: |
           $version = node -p "require('./package.json').version"
-          if ($env:GITHUB_REF_NAME -ne "v$version") { throw "Tag must match package.json version: v$version" }
+          if ($env:RELEASE_TAG -ne "v$version") {
+            throw "Tag must match package.json version: v$version"
+          }
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build and publish Windows release
-        run: npx electron-builder --win nsis portable --publish always
+      - name: Build Windows app
+        run: npx electron-builder --win nsis portable --publish never
+
+      - name: Upload files to GitHub release
+        shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $files = @(
+            "dist/VEYRA Setup $((node -p "require('./package.json').version")).exe"
+            "dist/VEYRA Setup $((node -p "require('./package.json').version")).exe.blockmap"
+            "dist/VEYRA $((node -p "require('./package.json').version")).exe"
+            "dist/latest.yml"
+          )
+          foreach ($file in $files) {
+            if (!(Test-Path $file)) { throw "Missing file: $file" }
+          }
+          gh release upload $env:RELEASE_TAG @files --clobber
+          if ($LASTEXITCODE -ne 0) { throw "Release upload failed" }
