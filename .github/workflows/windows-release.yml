@@ -7,55 +7,71 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing release tag, e.g. v18.0.1'
+        description: 'Tag to build, e.g. v20.0.5'
         required: true
         type: string
 
 permissions:
   contents: write
 
+concurrency:
+  group: veyra-windows-release-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: windows-latest
     env:
-      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out release source
+        uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
 
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Check release version
+      - name: Validate tag and package version
         shell: pwsh
         run: |
           $version = node -p "require('./package.json').version"
           if ($env:RELEASE_TAG -ne "v$version") {
-            throw "Tag must match package.json version: v$version"
+            throw "Release tag must match package.json version. Expected v$version, got $env:RELEASE_TAG"
           }
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build Windows app
+      - name: Build installer and portable app
         run: npx electron-builder --win nsis portable --publish never
 
-      - name: Upload files to GitHub release
+      - name: Create or update GitHub release assets
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $files = @(
-            "dist/VEYRA Setup $((node -p "require('./package.json').version")).exe"
-            "dist/VEYRA Setup $((node -p "require('./package.json').version")).exe.blockmap"
-            "dist/VEYRA $((node -p "require('./package.json').version")).exe"
-            "dist/latest.yml"
-          )
-          foreach ($file in $files) {
-            if (!(Test-Path $file)) { throw "Missing file: $file" }
+          $version = node -p "require('./package.json').version"
+          $installer = Get-ChildItem "dist" -File -Filter "VEYRA Setup $version.exe" | Select-Object -First 1
+          $blockmap = Get-ChildItem "dist" -File -Filter "VEYRA Setup $version.exe.blockmap" | Select-Object -First 1
+          $portable = Get-ChildItem "dist" -File -Filter "VEYRA $version.exe" | Select-Object -First 1
+          $metadata = Get-Item "dist/latest.yml" -ErrorAction SilentlyContinue
+
+          foreach ($item in @(@{Name="installer";File=$installer},@{Name="installer blockmap";File=$blockmap},@{Name="portable build";File=$portable},@{Name="update metadata";File=$metadata})) {
+            if ($null -eq $item.File) { throw "Missing required release asset: $($item.Name)" }
           }
+
+          gh release view $env:RELEASE_TAG *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:RELEASE_TAG --title "VEYRA $version" --generate-notes
+            if ($LASTEXITCODE -ne 0) { throw "Could not create GitHub release $env:RELEASE_TAG" }
+          }
+
+          $files = @($installer.FullName,$blockmap.FullName,$portable.FullName,$metadata.FullName)
           gh release upload $env:RELEASE_TAG @files --clobber
-          if ($LASTEXITCODE -ne 0) { throw "Release upload failed" }
+          if ($LASTEXITCODE -ne 0) { throw "Release asset upload failed" }
+
+          gh release edit $env:RELEASE_TAG --latest
+          if ($LASTEXITCODE -ne 0) { throw "Could not mark $env:RELEASE_TAG as the latest release" }
