@@ -4,7 +4,46 @@ const {autoUpdater}=require('electron-updater');
 const root=path.join(__dirname,'web');
 // Set VEYRA_API_ORIGIN to your deployed Cloudflare origin to use its API.
 const apiOrigin=process.env.VEYRA_API_ORIGIN || 'https://vyramovie.pages.dev';
-let win,server;
+let win,server,updateProgressWin;
+
+function showUpdateProgress(progress){
+ if(!win || win.isDestroyed())return;
+ if(!updateProgressWin || updateProgressWin.isDestroyed()){
+  updateProgressWin=new BrowserWindow({
+   width:380,height:154,parent:win,modal:false,show:false,
+   resizable:false,minimizable:false,maximizable:false,
+   title:'VEYRA Update',backgroundColor:'#10131b',
+   autoHideMenuBar:true,
+   webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true}
+  });
+  updateProgressWin.setMenuBarVisibility(false);
+  const html=`<!doctype html><html><head><meta charset="utf-8"><style>
+   *{box-sizing:border-box}body{margin:0;background:#10131b;color:#f4f6fb;font:14px Segoe UI,Arial,sans-serif;padding:22px}
+   .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+   .title{font-size:15px;font-weight:600}.percent{font-size:22px;font-weight:700;color:#8bb8ff}
+   .track{height:7px;border-radius:8px;background:#293142;overflow:hidden}
+   #bar{height:100%;width:0;background:#5797ff;border-radius:8px;transition:width .18s ease}
+   #detail{margin-top:12px;color:#aab4c5;font-size:12px}
+  </style></head><body><div class="top"><div class="title">Downloading VEYRA update</div><div class="percent" id="percent">0%</div></div>
+  <div class="track"><div id="bar"></div></div><div id="detail">Preparing download…</div>
+  <script>window.updateProgress=(p)=>{const n=Math.max(0,Math.min(100,Number(p.percent)||0));document.getElementById('percent').textContent=Math.round(n)+'%';document.getElementById('bar').style.width=n+'%';const mb=v=>(Math.max(0,Number(v)||0)/1048576).toFixed(1);document.getElementById('detail').textContent=mb(p.transferred)+' MB of '+mb(p.total)+' MB · '+mb(p.bytesPerSecond*1)+' MB/s';};</script>
+  </body></html>`;
+  updateProgressWin.loadURL('data:text/html;charset=utf-8,'+encodeURIComponent(html));
+  updateProgressWin.once('ready-to-show',()=>{if(updateProgressWin&&!updateProgressWin.isDestroyed())updateProgressWin.show();});
+  updateProgressWin.on('closed',()=>{updateProgressWin=null;});
+ }
+ const send=()=>{
+  if(!updateProgressWin||updateProgressWin.isDestroyed())return;
+  const safe={percent:Number(progress.percent)||0,transferred:Number(progress.transferred)||0,total:Number(progress.total)||0,bytesPerSecond:Number(progress.bytesPerSecond)||0};
+  updateProgressWin.webContents.executeJavaScript('window.updateProgress('+JSON.stringify(safe)+')').catch(()=>{});
+ };
+ if(updateProgressWin.webContents.isLoading())updateProgressWin.webContents.once('did-finish-load',send);else send();
+}
+
+function closeUpdateProgress(){
+ if(updateProgressWin&&!updateProgressWin.isDestroyed())updateProgressWin.close();
+ updateProgressWin=null;
+}
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon','.json':'application/json','.webmanifest':'application/manifest+json'};
 
 function showUpdateProgress(progress){
@@ -60,7 +99,12 @@ function configureAutoUpdates(){
   showUpdateProgress(progress);
  });
 
+ autoUpdater.on('download-progress',progress=>{
+  showUpdateProgress(progress);
+ });
+
  autoUpdater.on('update-downloaded',async info=>{
+  closeUpdateProgress();
   if(!win || win.isDestroyed())return;
   const result=await dialog.showMessageBox(win,{
    type:'info',
