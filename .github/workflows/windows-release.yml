@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to build, e.g. v20.0.5'
+        description: 'Release tag to build, e.g. v20.0.11'
         required: true
         type: string
 
@@ -50,18 +50,41 @@ jobs:
       - name: Build installer and portable app
         run: npx electron-builder --win nsis portable --publish never
 
+      - name: Normalize release asset names and updater metadata
+        shell: pwsh
+        run: |
+          $version = node -p "require('./package.json').version"
+          $installerSource = Get-Item "dist/VEYRA Setup $version.exe" -ErrorAction Stop
+          $blockmapSource = Get-Item "dist/VEYRA Setup $version.exe.blockmap" -ErrorAction Stop
+          $portableSource = Get-Item "dist/VEYRA $version.exe" -ErrorAction Stop
+          $metadata = Get-Item "dist/latest.yml" -ErrorAction Stop
+
+          $installerName = "VEYRA.Setup.$version.exe"
+          $blockmapName = "$installerName.blockmap"
+          $portableName = "VEYRA.$version.exe"
+
+          Copy-Item $installerSource.FullName (Join-Path $installerSource.DirectoryName $installerName) -Force
+          Copy-Item $blockmapSource.FullName (Join-Path $blockmapSource.DirectoryName $blockmapName) -Force
+          Copy-Item $portableSource.FullName (Join-Path $portableSource.DirectoryName $portableName) -Force
+
+          $yaml = Get-Content $metadata.FullName -Raw
+          $yaml = $yaml.Replace("VEYRA Setup $version.exe", $installerName)
+          $yaml = $yaml.Replace("VEYRA-Setup-$version.exe", $installerName)
+          Set-Content -Path $metadata.FullName -Value $yaml -NoNewline -Encoding utf8
+
+          $metadataText = Get-Content $metadata.FullName -Raw
+          if ($metadataText -notmatch [regex]::Escape($installerName)) {
+            throw "latest.yml does not reference the normalized installer name $installerName"
+          }
+
       - name: Create or update GitHub release assets
         shell: pwsh
         run: |
           $version = node -p "require('./package.json').version"
-          $installer = Get-ChildItem "dist" -File -Filter "VEYRA Setup $version.exe" | Select-Object -First 1
-          $blockmap = Get-ChildItem "dist" -File -Filter "VEYRA Setup $version.exe.blockmap" | Select-Object -First 1
-          $portable = Get-ChildItem "dist" -File -Filter "VEYRA $version.exe" | Select-Object -First 1
-          $metadata = Get-Item "dist/latest.yml" -ErrorAction SilentlyContinue
-
-          foreach ($item in @(@{Name="installer";File=$installer},@{Name="installer blockmap";File=$blockmap},@{Name="portable build";File=$portable},@{Name="update metadata";File=$metadata})) {
-            if ($null -eq $item.File) { throw "Missing required release asset: $($item.Name)" }
-          }
+          $installer = Get-Item "dist/VEYRA.Setup.$version.exe" -ErrorAction Stop
+          $blockmap = Get-Item "dist/VEYRA.Setup.$version.exe.blockmap" -ErrorAction Stop
+          $portable = Get-Item "dist/VEYRA.$version.exe" -ErrorAction Stop
+          $metadata = Get-Item "dist/latest.yml" -ErrorAction Stop
 
           gh release view $env:RELEASE_TAG *> $null
           if ($LASTEXITCODE -ne 0) {
